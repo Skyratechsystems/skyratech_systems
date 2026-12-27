@@ -70,6 +70,119 @@
     <!-- இங்கே அடுத்ததாக உன் Photo சேர்ப்போம் -->
   </div>
 </section>
+  
+<!-- SKYRATECH SYSTEMS LAUNCH COUNTDOWN -->
+<style>
+#launch-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: #071b40;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.launch-box {
+  width: 100%;
+  max-width: 600px;
+}
+
+.launch-box h1 {
+  font-size: clamp(26px, 6vw, 42px);
+  color: #ffffff;
+}
+
+.launch-box h2 {
+  color: #58b5ff;
+  margin-top: 25px;
+}
+
+.launch-box p {
+  color: #c4d9ff;
+}
+
+.launch-timer {
+  display: flex;
+  gap: 10px;
+  margin: 30px 0;
+}
+
+.launch-timer div {
+  flex: 1;
+  min-width: 0;
+  background: #123a79;
+  border: 1px solid #448cff;
+  border-radius: 10px;
+  padding: 18px 5px;
+}
+
+.launch-timer strong {
+  display: block;
+  font-size: clamp(18px, 5vw, 34px);
+}
+
+.launch-timer span {
+  font-size: 10px;
+}
+</style>
+
+<div id="launch-screen">
+  <div class="launch-box">
+    <h1>SKYRATECH SYSTEMS</h1>
+    <p>Think Smart. Build Better.</p>
+    <h2>WE ARE LAUNCHING SOON</h2>
+
+    <div class="launch-timer">
+      <div><strong id="launch-days">00</strong><span>DAYS</span></div>
+      <div><strong id="launch-hours">00</strong><span>HOURS</span></div>
+      <div><strong id="launch-minutes">00</strong><span>MINUTES</span></div>
+      <div><strong id="launch-seconds">00</strong><span>SECONDS</span></div>
+    </div>
+
+    <p>January 1, 2027 | 10:00 AM IST</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  const launchDate = new Date("2027-01-01T10:00:00+05:30").getTime();
+  const screen = document.getElementById("launch-screen");
+
+  function updateCountdown() {
+    const remaining = launchDate - Date.now();
+
+    if (remaining <= 0) {
+      screen.remove();
+      clearInterval(timer);
+      return;
+    }
+
+    const seconds = Math.floor(remaining / 1000);
+
+    const values = {
+      "launch-days": Math.floor(seconds / 86400),
+      "launch-hours": Math.floor((seconds % 86400) / 3600),
+      "launch-minutes": Math.floor((seconds % 3600) / 60),
+      "launch-seconds": seconds % 60
+    };
+
+    Object.entries(values).forEach(([id, value]) => {
+      document.getElementById(id).textContent =
+        String(value).padStart(2, "0");
+    });
+  }
+
+  const timer = setInterval(updateCountdown, 1000);
+  updateCountdown();
+})();
+</script>
+
 
 
 </body>
