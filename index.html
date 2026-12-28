@@ -129,6 +129,37 @@
 
 .launch-timer span {
   font-size: 10px;
+} 
+  .launch-box h1,
+.launch-box h2,
+.launch-box > p:first-of-type {
+  display: none;
+}
+
+.launch-box {
+  position: absolute;
+  top: 86%;
+  left: 49%;
+  transform: translateX(-50%);
+  width: 68%;
+  max-width: none;
+}
+
+.launch-timer {
+  margin: 0;
+  gap: 1%;
+}
+
+.launch-timer div {
+  background: #031323;
+  border: none;
+  border-radius: 20px;
+  padding: 12px 0;
+}
+
+.launch-timer strong {
+  font-size: clamp(24px, 5vw, 85px);
+  color: #c5f5ff;
 }
 </style>
 
