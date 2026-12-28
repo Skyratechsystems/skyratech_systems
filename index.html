@@ -1,794 +1,585 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SKYRATECH SYSTEMS | Home</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SKYRATECH SYSTEMS | Home</title>
+  <link rel="stylesheet" href="style.css">
 
-<style>
-/* SKYRATECH LAUNCH SCREEN */
+  <style>
+    /* SKYRATECH SYSTEMS LAUNCH SCREEN */
 
-#launch-screen,
-#launch-screen * {
-  box-sizing: border-box;
-}
+    #launch-screen,
+    #launch-screen * {
+      box-sizing: border-box;
+    }
 
-#launch-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 999999;
-  overflow: auto;
-  background: radial-gradient(
-    ellipse at center,
-    #102e48,
-    #061526 55%,
-    #020810
-  );
-  color: white;
-  font-family: Arial, sans-serif;
-  isolation: isolate;
-}
+    #launch-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      background: #020b13;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
 
-#launch-screen[hidden] {
-  display: none !important;
-}
+    #launch-screen[hidden] {
+      display: none !important;
+    }
 
-#launch-screen .pcb-background {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0.65;
-}
+    #launch-screen .launch-container {
+      position: relative;
+      width: min(100vw, 177.7778vh);
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      container-type: inline-size;
+    }
 
-#launch-screen .circuit {
-  fill: none;
-  stroke: #175477;
-  stroke-width: 2;
-}
+    #launch-screen .launch-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
 
-#launch-screen .pulse {
-  fill: none;
-  stroke: #57dfff;
-  stroke-width: 3;
-  stroke-dasharray: 35 250;
-  animation: skyraPulse 5s linear infinite;
-}
+    /* LIVE COUNTDOWN INSIDE ORIGINAL VIDEO */
 
-@keyframes skyraPulse {
-  to {
-    stroke-dashoffset: -570;
-  }
-}
+    #launch-screen .launch-timer {
+      position: absolute;
+      top: 47.5%;
+      left: 25.7%;
+      width: 48.6%;
+      height: 12%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 3.5%;
+      z-index: 5;
+    }
 
-#launch-screen .launch-layout {
-  position: relative;
-  display: grid;
-  grid-template-columns:
-    minmax(90px, 1fr)
-    minmax(0, 720px)
-    minmax(90px, 1fr);
-  align-items: center;
-  gap: clamp(12px, 3vw, 50px);
-  min-height: 100vh;
-  min-height: 100dvh;
-  max-width: 1920px;
-  margin: auto;
-  padding: clamp(16px, 4vw, 60px);
-}
+    #launch-screen .launch-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(
+        180deg,
+        #0d2335,
+        #091c2c
+      );
+      border-radius: 5px;
+      color: #ffffff;
+      font-size: clamp(12px, 5vw, 100px);
+      font-size: 5.5cqw;
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
 
-#launch-screen .component-column {
-  display: grid;
-  gap: clamp(20px, 4vh, 50px);
-  justify-items: center;
-}
+    #launch-screen .launch-number:last-child {
+      color: #45d5f5;
+      background: linear-gradient(
+        180deg,
+        #102b3d,
+        #0a2031
+      );
+      text-shadow: 0 0 15px #24bce755;
+    }
 
-#launch-screen .pcb-part {
-  display: block;
-  width: clamp(75px, 11vw, 160px);
-  height: auto;
-  max-width: 100%;
-  filter: drop-shadow(0 12px 12px #0009);
-  animation: skyraFloat 5s ease-in-out infinite;
-}
+    /* ORIGINAL PREVIEW LAUNCH BUTTON */
 
-#launch-screen .pcb-part:nth-child(2) {
-  animation-delay: -1.2s;
-}
+    #launch-screen .preview-launch {
+      position: absolute;
+      left: 42.8%;
+      top: 81.7%;
+      width: 14.4%;
+      height: 6.8%;
+      border: none;
+      border-radius: 30px;
+      background: transparent;
+      cursor: pointer;
+      z-index: 10;
+    }
 
-#launch-screen .pcb-part:nth-child(3) {
-  animation-delay: -2.4s;
-}
+    #launch-screen .preview-launch:hover {
+      background: rgba(40, 190, 255, 0.12);
+      box-shadow: 0 0 20px #25caff55;
+    }
 
-#launch-screen .pcb-part:nth-child(4) {
-  animation-delay: -3.6s;
-}
+    #launch-screen .preview-launch:focus-visible {
+      outline: 2px solid #45d5f5;
+    }
 
-@keyframes skyraFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
-}
+    /* FINAL LOGO REVEAL */
 
-#launch-screen .launch-box {
-  position: relative;
-  width: 100%;
-  min-width: 0;
-  text-align: center;
-  padding: clamp(10px, 2vw, 30px);
-}
+    #launch-screen .launch-reveal {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: radial-gradient(
+        ellipse at center,
+        #10364c,
+        #04101c 60%,
+        #020810
+      );
+      opacity: 0;
+      visibility: hidden;
+    }
 
-#launch-screen .launch-logo {
-  display: block;
-  width: clamp(80px, 10vw, 145px);
-  height: auto;
-  max-width: 100%;
-  margin: 0 auto 20px;
-  border-radius: 12px;
-  filter: drop-shadow(0 0 20px #36bfff66);
-}
+    #launch-screen .launch-reveal img {
+      width: 32%;
+      max-width: 450px;
+      height: auto;
+      filter: drop-shadow(0 0 30px #20bfff88);
+    }
 
-#launch-screen .launch-label {
-  color: #72dfff;
-  font-size: clamp(10px, 1.2vw, 15px);
-  letter-spacing: 4px;
-  margin: 15px 0;
-}
+    #launch-screen .launch-reveal h1 {
+      color: #ffffff;
+      font-size: clamp(18px, 4vw, 65px);
+      margin: 25px 10px 10px;
+      letter-spacing: 2px;
+    }
 
-#launch-screen .launch-box h1 {
-  font-size: clamp(24px, 3.5vw, 55px);
-  line-height: 1.15;
-  letter-spacing: 2px;
-  margin: 15px 0;
-  color: white;
-  text-shadow: 0 0 25px #3aaaff66;
-}
+    #launch-screen .launch-reveal p {
+      color: #48d5f5;
+      font-size: clamp(10px, 1.6vw, 25px);
+      letter-spacing: 3px;
+    }
 
-#launch-screen .launch-tagline {
-  font-size: clamp(10px, 1.5vw, 18px);
-  color: #b5d9ed;
-  letter-spacing: 2px;
-  margin: 15px 0 30px;
-}
+    #launch-screen.is-launching .launch-reveal {
+      visibility: visible;
+      animation: skyraReveal 2s ease forwards;
+    }
 
-#launch-screen .launch-timer {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(5px, 1vw, 15px);
-  width: 100%;
-  margin: 25px auto;
-}
+    #launch-screen.is-launching .launch-reveal img {
+      animation: skyraLogo 2.5s ease forwards;
+    }
 
-#launch-screen .launch-timer > div {
-  min-width: 0;
-  padding: clamp(12px, 2.5vw, 28px) 2px;
-  border: 1px solid #38bdf888;
-  border-radius: 12px;
-  background: linear-gradient(
-    145deg, #102f49, #06101d
-  );
-  box-shadow: inset 0 0 15px #29aaff15,
-              0 0 15px #29aaff15;
-}
+    @keyframes skyraReveal {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
 
-#launch-screen .launch-timer strong {
-  display: block;
-  font-size: clamp(20px, 3.5vw, 54px);
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-  color: #bff5ff;
-}
+    @keyframes skyraLogo {
+      from {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
 
-#launch-screen .launch-timer span {
-  display: block;
-  margin-top: 8px;
-  font-size: clamp(8px, 1vw, 12px);
-  color: #b5d9ed;
-}
+    /* RESPONSIVE DESIGN */
 
-#launch-screen .launch-date {
-  color: white;
-  font-size: clamp(13px, 1.8vw, 20px);
-  margin-top: 25px;
-}
+    @media (max-width: 768px) {
+      #launch-screen .launch-container {
+        width: 100vw;
+        max-height: 100vh;
+      }
 
-#launch-screen .launch-status {
-  color: #65d9ff;
-  font-size: 12px;
-  letter-spacing: 3px;
-  margin-top: 25px;
-}
+      #launch-screen .launch-number {
+        font-size: 5.5cqw;
+        border-radius: 3px;
+      }
 
-#launch-screen.skyra-reveal .launch-timer,
-#launch-screen.skyra-reveal .launch-date,
-#launch-screen.skyra-reveal .launch-label {
-  display: none;
-}
+      #launch-screen .launch-reveal img {
+        width: 45%;
+      }
 
-#launch-screen.skyra-reveal .launch-logo {
-  animation: skyraReveal 2s ease both;
-}
+      #launch-screen .launch-reveal h1 {
+        font-size: 5vw;
+      }
 
-@keyframes skyraReveal {
-  from {
-    opacity: 0;
-    transform: scale(0.5);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1.15);
-  }
-}
+      #launch-screen .launch-reveal p {
+        font-size: 2.5vw;
+      }
+    }
 
-/* TABLET AND MOBILE RESPONSIVE */
-
-@media (max-width: 850px) {
-  #launch-screen .launch-layout {
-    grid-template-columns: minmax(0, 1fr);
-    align-content: center;
-    gap: 18px;
-    padding: 24px 14px;
-  }
-
-  #launch-screen .component-column {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  #launch-screen .pcb-part {
-    width: clamp(45px, 13vw, 95px);
-  }
-
-  #launch-screen .launch-box {
-    max-width: 650px;
-    margin: auto;
-  }
-
-  #launch-screen .launch-timer strong {
-    font-size: clamp(20px, 7vw, 48px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #launch-screen *,
-  #launch-screen *::before,
-  #launch-screen *::after {
-    animation: none !important;
-  }
-}
-</style>
+    @media (prefers-reduced-motion: reduce) {
+      #launch-screen *,
+      #launch-screen *::before,
+      #launch-screen *::after {
+        animation-duration: 0.01s !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- EXISTING NAVIGATION -->
+  <!-- EXISTING NAVIGATION BAR -->
 
-<header class="navbar">
-  <div class="brand">
-    <img src="logo.jpeg"
-         alt="SKYRA TECH SYSTEMS Logo">
-  </div>
-
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="about.html">About Us</a>
-    <a href="services.html">Services</a>
-    <a href="index.html#contact">Contact</a>
-    <a href="register.html">Register</a>
-    <a href="login.html">Login</a>
-  </nav>
-</header>
-
-<!-- EXISTING HOME PAGE -->
-
-<section id="home" class="home-hero">
-
-  <div class="hero-left">
-
-    <p class="hero-tagline">
-      THINK SMART. BUILD BETTER.
-    </p>
-
-    <h1 class="hero-heading">
-      Design Smart Circuits, Build<br>
-      <span>Better Solutions.</span>
-    </h1>
-
-    <p class="hero-description">
-      At <strong>SKYRATECH SYSTEMS</strong>, we turn innovative ideas
-      into practical electronic designs through creativity, technical
-      expertise, and precision. We specialize in PCB design and
-      electronics project solutions, with a commitment to quality,
-      reliability, and customer-focused service.
-    </p>
-
-    <div class="hero-highlights">
-      <p>✓ PCB Design &amp; Embedded Projects</p>
-      <p>✓ Precision Design &amp; Technical Support</p>
+  <header class="navbar">
+    <div class="brand">
+      <img src="logo.jpeg"
+           alt="SKYRA TECH SYSTEMS Logo">
     </div>
 
-    <div class="hero-buttons">
-      <a href="contact.html" class="hero-enquiry">
-        Start Your Enquiry
-      </a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Services</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="register.html">Register</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
 
-      <a href="services.html" class="hero-explore">
-        Explore Services
-      </a>
-    </div>
 
-  </div>
+  <!-- EXISTING HOME PAGE -->
 
-  <div class="hero-right">
-    <img src="pcbimage.png.png"
-         alt="SKYRATECH SYSTEMS PCB Design"
-         class="hero-image">
-  </div>
+  <section id="home" class="home-hero">
 
-</section>
+    <div class="hero-left">
 
-<!-- NEW LAUNCH SCREEN -->
-
-<div id="launch-screen" hidden>
-
-  <!-- ANIMATED PCB TRACES -->
-
-  <svg class="pcb-background"
-       viewBox="0 0 1600 1000"
-       preserveAspectRatio="xMidYMid slice"
-       aria-hidden="true">
-
-    <defs>
-      <g id="skyra-traces">
-        <path d="M0 80 H240 L380 220 H540"/>
-        <path d="M0 180 H170 L330 340 H500"/>
-        <path d="M0 350 H240 L360 470 H500"/>
-        <path d="M0 650 H240 L360 530 H500"/>
-        <path d="M0 820 H170 L330 660 H500"/>
-        <path d="M0 920 H240 L380 780 H540"/>
-
-        <path d="M1600 80 H1360 L1220 220 H1060"/>
-        <path d="M1600 180 H1430 L1270 340 H1100"/>
-        <path d="M1600 350 H1360 L1240 470 H1100"/>
-        <path d="M1600 650 H1360 L1240 530 H1100"/>
-        <path d="M1600 820 H1430 L1270 660 H1100"/>
-        <path d="M1600 920 H1360 L1220 780 H1060"/>
-      </g>
-    </defs>
-
-    <use href="#skyra-traces" class="circuit"/>
-    <use href="#skyra-traces" class="pulse"/>
-
-  </svg>
-
-  <div class="launch-layout">
-
-    <!-- LEFT SIDE COMPONENTS -->
-
-    <div class="component-column">
-
-      <!-- RESISTOR -->
-
-      <svg class="pcb-part"
-           viewBox="0 0 160 100"
-           role="img" aria-label="Resistor">
-
-        <path d="M0 50 H160"
-              stroke="#cbd5e1" stroke-width="7"/>
-
-        <rect x="30" y="30"
-              width="100" height="40"
-              rx="18" fill="#d8bb87"/>
-
-        <path d="M49 32 V68"
-              stroke="#713f12" stroke-width="9"/>
-
-        <path d="M65 30 V70"
-              stroke="#111827" stroke-width="9"/>
-
-        <path d="M82 30 V70"
-              stroke="#dc2626" stroke-width="9"/>
-
-        <path d="M113 32 V68"
-              stroke="#c49a35" stroke-width="8"/>
-
-      </svg>
-
-      <!-- INDUCTOR -->
-
-      <svg class="pcb-part"
-           viewBox="0 0 160 100"
-           role="img" aria-label="Inductor">
-
-        <path d="M0 50 H160"
-              stroke="#b8c7d5" stroke-width="6"/>
-
-        <rect x="25" y="25"
-              width="110" height="50"
-              rx="12" fill="#283440"/>
-
-        <g fill="none"
-           stroke="#d78b36" stroke-width="7">
-
-          <ellipse cx="40" cy="50" rx="9" ry="29"/>
-          <ellipse cx="56" cy="50" rx="9" ry="29"/>
-          <ellipse cx="72" cy="50" rx="9" ry="29"/>
-          <ellipse cx="88" cy="50" rx="9" ry="29"/>
-          <ellipse cx="104" cy="50" rx="9" ry="29"/>
-          <ellipse cx="120" cy="50" rx="9" ry="29"/>
-
-        </g>
-      </svg>
-
-      <!-- DIODE -->
-
-      <svg class="pcb-part"
-           viewBox="0 0 160 100"
-           role="img" aria-label="Diode">
-
-        <path d="M0 50 H160"
-              stroke="#cbd5e1" stroke-width="6"/>
-
-        <rect x="35" y="30"
-              width="90" height="40"
-              rx="8" fill="#151b23"
-              stroke="#657484"/>
-
-        <rect x="105" y="30"
-              width="12" height="40"
-              fill="#dce6ed"/>
-
-        <path d="M43 35 H98"
-              stroke="#64748b" stroke-width="3"/>
-
-      </svg>
-
-      <!-- CAPACITOR -->
-
-      <svg class="pcb-part"
-           viewBox="0 0 160 100"
-           role="img" aria-label="Capacitor">
-
-        <path d="M65 70 V98 M95 70 V98"
-              stroke="#cbd5e1" stroke-width="6"/>
-
-        <rect x="45" y="18"
-              width="70" height="60"
-              rx="8" fill="#123e76"/>
-
-        <ellipse cx="80" cy="18"
-                 rx="35" ry="12"
-                 fill="#c2ccd6"/>
-
-        <path d="M65 18 H95 M80 10 V26"
-              stroke="#697785" stroke-width="3"/>
-
-        <rect x="96" y="30"
-              width="12" height="43"
-              fill="#9aa9ba"/>
-
-      </svg>
-
-    </div>
-
-    <!-- CENTER COUNTDOWN -->
-
-    <div class="launch-box">
-
-      <img class="launch-logo"
-           src="logo.jpeg"
-           alt="SkyraTech Systems Logo">
-
-      <p class="launch-label">
-        OFFICIAL WEBSITE LAUNCH
-      </p>
-
-      <h1>SKYRATECH SYSTEMS</h1>
-
-      <p class="launch-tagline">
+      <p class="hero-tagline">
         THINK SMART. BUILD BETTER.
       </p>
 
-      <div class="launch-timer">
+      <h1 class="hero-heading">
+        Design Smart Circuits, Build<br>
+        <span>Better Solutions.</span>
+      </h1>
 
-        <div>
-          <strong id="launch-days">00</strong>
-          <span>DAYS</span>
+      <p class="hero-description">
+        At <strong>SKYRATECH SYSTEMS</strong>,
+        we turn innovative ideas into practical
+        electronic designs through creativity,
+        technical expertise, and precision.
+        We specialize in PCB design and electronics
+        project solutions, with a commitment to
+        quality, reliability, and customer-focused
+        service.
+      </p>
+
+      <div class="hero-highlights">
+        <p>✓ PCB Design &amp; Embedded Projects</p>
+        <p>✓ Precision Design &amp; Technical Support</p>
+      </div>
+
+      <div class="hero-buttons">
+
+        <a href="contact.html" class="hero-enquiry">
+          Start Your Enquiry
+        </a>
+
+        <a href="services.html" class="hero-explore">
+          Explore Services
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="hero-right">
+      <img src="pcbimage.png.png"
+           alt="SKYRATECH SYSTEMS PCB Design"
+           class="hero-image">
+    </div>
+
+  </section>
+
+
+  <!-- SKYRATECH SYSTEMS LAUNCH COUNTDOWN -->
+
+  <div id="launch-screen" hidden>
+
+    <div class="launch-container">
+
+      <!-- ORIGINAL FULL HD ANIMATION VIDEO -->
+
+      <video
+        id="skyra-video"
+        class="launch-video"
+        autoplay
+        muted
+        playsinline
+        preload="auto"
+        aria-hidden="true">
+
+        <source
+          src="SkyraTech-PCB-Eight(1).mp4"
+          type="video/mp4">
+
+      </video>
+
+
+      <!-- LIVE COUNTDOWN NUMBERS -->
+
+      <div class="launch-timer"
+           role="timer"
+           aria-label="Website launch countdown">
+
+        <div class="launch-number"
+             id="launch-days"
+             aria-label="Days">
+          00
         </div>
 
-        <div>
-          <strong id="launch-hours">00</strong>
-          <span>HOURS</span>
+        <div class="launch-number"
+             id="launch-hours"
+             aria-label="Hours">
+          00
         </div>
 
-        <div>
-          <strong id="launch-minutes">00</strong>
-          <span>MINUTES</span>
+        <div class="launch-number"
+             id="launch-minutes"
+             aria-label="Minutes">
+          00
         </div>
 
-        <div>
-          <strong id="launch-seconds">00</strong>
-          <span>SECONDS</span>
+        <div class="launch-number"
+             id="launch-seconds"
+             aria-label="Seconds">
+          00
         </div>
 
       </div>
 
-      <p class="launch-date">
-        January 1, 2027 | 10:00 AM IST
-      </p>
 
-      <p class="launch-status" id="launch-status">
-        INNOVATION IS COMING
-      </p>
+      <!-- PREVIEW LAUNCH -->
 
-    </div>
+      <button
+        type="button"
+        class="preview-launch"
+        id="preview-launch"
+        aria-label="Preview website launch">
+      </button>
 
-    <!-- RIGHT SIDE COMPONENTS -->
 
-    <div class="component-column">
+      <!-- FINAL LOGO ANIMATION -->
 
-      <!-- TRANSFORMER -->
+      <div class="launch-reveal">
 
-      <svg class="pcb-part"
-           viewBox="0 0 160 100"
-           role="img" aria-label="Transformer">
+        <img src="logo.jpeg"
+             alt="SKYRATECH SYSTEMS">
 
-        <rect x="25" y="10"
-              width="110" height="80"
-              rx="5" fill="#65717c"/>
+        <h1>WELCOME TO SKYRATECH SYSTEMS</h1>
 
-        <rect x="40" y="22"
-              width="80" height="56"
-              fill="#111827"/>
+        <p>THINK SMART. BUILD BETTER.</p>
 
-        <rect x="45" y="18"
-              width="30" height="64"
-              rx="5" fill="#c98532"/>
-
-        <rect x="85" y="18"
-              width="30" height="64"
-              rx="5" fill="#e0ae43"/>
-
-        <g stroke="#825321" stroke-width="2">
-          <path d="M45 30 H75 M45 40 H75 M45 50 H75 M45 60 H75 M45 70 H75"/>
-          <path d="M85 30 H115 M85 40 H115 M85 50 H115 M85 60 H115 M85 70 H115"/>
-        </g>
-
-      </svg>
-
-      <!-- INTEGRATED CIRCUIT -->
-
-      <svg class="pcb-part"
-           viewBox="0 0 160 100"
-           role="img" aria-label="Integrated Circuit">
-
-        <g stroke="#cbd5e1" stroke-width="5">
-          <path d="M45 5 V30 M62 5 V30 M80 5 V30 M98 5 V30 M115 5 V30"/>
-          <path d="M45 70 V95 M62 70 V95 M80 70 V95 M98 70 V95 M115 70 V95"/>
-          <path d="M10 35 H35 M10 50 H35 M10 65 H35"/>
-          <path d="M125 35 H150 M125 50 H150 M125 65 H150"/>
-        </g>
-
-        <rect x="30" y="20"
-              width="100" height="60"
-              rx="5" fill="#171f2a"
-              stroke="#52687b"/>
-
-        <rect x="40" y="30"
-              width="80" height="40"
-              rx="3" fill="#222d39"/>
-
-        <circle cx="47" cy="37"
-                r="4" fill="#8c9ba9"/>
-
-        <text x="80" y="55"
-              fill="#8cdfff"
-              text-anchor="middle"
-              font-size="13">
-          SKYRA
-        </text>
-
-      </svg>
-
-      <!-- PUSH BUTTON -->
-
-      <svg class="pcb-part"
-           viewBox="0 0 160 100"
-           role="img" aria-label="Push Button">
-
-        <path d="M15 25 H45 M15 75 H45
-                 M115 25 H145 M115 75 H145"
-              stroke="#cbd5e1" stroke-width="7"/>
-
-        <rect x="35" y="10"
-              width="90" height="80"
-              rx="8" fill="#697785"/>
-
-        <rect x="42" y="17"
-              width="76" height="66"
-              rx="5" fill="#aebbc6"/>
-
-        <circle cx="80" cy="50"
-                r="27" fill="#17202b"/>
-
-        <circle cx="80" cy="47"
-                r="20" fill="#303e4c"/>
-
-      </svg>
-
-      <!-- CRYSTAL OSCILLATOR -->
-
-      <svg class="pcb-part"
-           viewBox="0 0 160 100"
-           role="img" aria-label="Crystal Oscillator">
-
-        <defs>
-          <linearGradient id="skyra-metal"
-                          x1="0" y1="0"
-                          x2="1" y2="1">
-            <stop offset="0" stop-color="#edf4fa"/>
-            <stop offset="0.5" stop-color="#8798a7"/>
-            <stop offset="1" stop-color="#cbd5e1"/>
-          </linearGradient>
-        </defs>
-
-        <path d="M60 65 V98 M100 65 V98"
-              stroke="#cbd5e1" stroke-width="6"/>
-
-        <rect x="25" y="15"
-              width="110" height="60"
-              rx="24" fill="url(#skyra-metal)"
-              stroke="#e2e8f0"/>
-
-        <text x="80" y="51"
-              fill="#273746"
-              text-anchor="middle"
-              font-size="15">
-          16 MHz
-        </text>
-
-      </svg>
+      </div>
 
     </div>
 
   </div>
-</div>
 
-<!-- LIVE COUNTDOWN SCRIPT -->
 
-<script>
-(function () {
-  "use strict";
+  <!-- LIVE COUNTDOWN SCRIPT -->
 
-  const launchDate =
-    new Date("2027-01-01T10:00:00+05:30").getTime();
+  <script>
+    (function () {
 
-  const screen =
-    document.getElementById("launch-screen");
+      "use strict";
 
-  const status =
-    document.getElementById("launch-status");
+      const launchDate = new Date(
+        "2027-01-01T10:00:00+05:30"
+      ).getTime();
 
-  const days =
-    document.getElementById("launch-days");
+      const screen = document.getElementById(
+        "launch-screen"
+      );
 
-  const hours =
-    document.getElementById("launch-hours");
+      const video = document.getElementById(
+        "skyra-video"
+      );
 
-  const minutes =
-    document.getElementById("launch-minutes");
+      const preview = document.getElementById(
+        "preview-launch"
+      );
 
-  const seconds =
-    document.getElementById("launch-seconds");
+      const days = document.getElementById(
+        "launch-days"
+      );
 
-  if (!screen || !status || !days ||
-      !hours || !minutes || !seconds) {
-    return;
-  }
+      const hours = document.getElementById(
+        "launch-hours"
+      );
 
-  if (Date.now() >= launchDate) {
-    screen.remove();
-    return;
-  }
+      const minutes = document.getElementById(
+        "launch-minutes"
+      );
 
-  const previousOverflow =
-    document.body.style.overflow;
+      const seconds = document.getElementById(
+        "launch-seconds"
+      );
 
-  const homeSections =
-    document.querySelectorAll(
-      "body > header, body > section"
-    );
+      let timer = null;
+      let launched = false;
 
-  homeSections.forEach(function (section) {
-    section.inert = true;
-  });
+      const oldOverflow = document.body.style.overflow;
 
-  screen.hidden = false;
-  document.body.style.overflow = "hidden";
+      const homeContent = document.querySelectorAll(
+        "body > header, body > section"
+      );
 
-  let timer = null;
-  let launched = false;
 
-  function format(value) {
-    return String(value).padStart(2, "0");
-  }
+      /* OPEN WEBSITE AFTER LAUNCH DATE */
 
-  function finishLaunch() {
-    if (launched) return;
+      if (Date.now() >= launchDate) {
+        screen.remove();
+        return;
+      }
 
-    launched = true;
 
-    if (timer !== null) {
-      clearInterval(timer);
-    }
+      /* DISPLAY LAUNCH SCREEN */
 
-    days.textContent = "00";
-    hours.textContent = "00";
-    minutes.textContent = "00";
-    seconds.textContent = "00";
+      screen.hidden = false;
 
-    screen.classList.add("skyra-reveal");
+      document.body.style.overflow = "hidden";
 
-    status.textContent =
-      "WELCOME TO SKYRATECH SYSTEMS";
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    setTimeout(function () {
-      screen.remove();
-
-      document.body.style.overflow =
-        previousOverflow;
-
-      homeSections.forEach(function (section) {
-        section.inert = false;
+      homeContent.forEach(function (element) {
+        element.inert = true;
       });
 
-    }, reducedMotion ? 0 : 3000);
-  }
 
-  function updateCountdown() {
-    const remaining = launchDate - Date.now();
+      /* ORIGINAL VIDEO PLAYBACK */
 
-    if (remaining <= 0) {
-      finishLaunch();
-      return;
-    }
+      video.muted = true;
 
-    const totalSeconds =
-      Math.ceil(remaining / 1000);
+      video.addEventListener("loadedmetadata", function () {
 
-    days.textContent = format(
-      Math.floor(totalSeconds / 86400)
-    );
+        video.currentTime = 0.5;
 
-    hours.textContent = format(
-      Math.floor((totalSeconds % 86400) / 3600)
-    );
+        video.play().catch(function () {});
 
-    minutes.textContent = format(
-      Math.floor((totalSeconds % 3600) / 60)
-    );
+      });
 
-    seconds.textContent = format(
-      totalSeconds % 60
-    );
-  }
 
-  timer = setInterval(updateCountdown, 250);
+      /* LOOP COUNTDOWN PORTION OF VIDEO */
 
-  updateCountdown();
+      video.addEventListener("timeupdate", function () {
 
-})();
-</script>
+        if (!launched && video.currentTime >= 2.8) {
+          video.currentTime = 0.5;
+        }
+
+      });
+
+      video.addEventListener("ended", function () {
+
+        if (!launched) {
+          video.currentTime = 0.5;
+          video.play().catch(function () {});
+        }
+
+      });
+
+
+      /* FORMAT COUNTDOWN NUMBERS */
+
+      function format(number) {
+
+        return String(number).padStart(2, "0");
+
+      }
+
+
+      /* FINAL WEBSITE LAUNCH */
+
+      function finishLaunch() {
+
+        if (launched) return;
+
+        launched = true;
+
+        clearInterval(timer);
+
+        days.textContent = "00";
+        hours.textContent = "00";
+        minutes.textContent = "00";
+        seconds.textContent = "00";
+
+        video.pause();
+
+        screen.classList.add("is-launching");
+
+        setTimeout(function () {
+
+          screen.remove();
+
+          document.body.style.overflow = oldOverflow;
+
+          homeContent.forEach(function (element) {
+            element.inert = false;
+          });
+
+        }, 3000);
+
+      }
+
+
+      /* UPDATE LIVE COUNTDOWN */
+
+      function updateCountdown() {
+
+        const remaining = launchDate - Date.now();
+
+        if (remaining <= 0) {
+
+          finishLaunch();
+
+          return;
+
+        }
+
+        const totalSeconds = Math.ceil(
+          remaining / 1000
+        );
+
+        days.textContent = format(
+          Math.floor(totalSeconds / 86400)
+        );
+
+        hours.textContent = format(
+          Math.floor((totalSeconds % 86400) / 3600)
+        );
+
+        minutes.textContent = format(
+          Math.floor((totalSeconds % 3600) / 60)
+        );
+
+        seconds.textContent = format(
+          totalSeconds % 60
+        );
+
+      }
+
+
+      /* PREVIEW LAUNCH BUTTON */
+
+      preview.addEventListener("click", function () {
+
+        finishLaunch();
+
+      });
+
+
+      /* START COUNTDOWN */
+
+      timer = setInterval(updateCountdown, 250);
+
+      updateCountdown();
+
+    })();
+  </script>
 
 </body>
 </html>
