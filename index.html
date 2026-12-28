@@ -161,6 +161,66 @@
   font-size: clamp(24px, 5vw, 85px);
   color: #c5f5ff;
 }
+  /* SKYRATECH LAUNCH SCREEN - FINAL ALIGNMENT */
+
+#launch-screen {
+  background: #020b1b !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+#launch-screen .launch-box {
+  position: relative !important;
+  width: min(100vw, 150.74vh) !important;
+  height: auto !important;
+  aspect-ratio: 1524 / 1011;
+  max-width: none !important;
+  background: url("SkyraTech-HD.gif") center / 100% 100% no-repeat;
+  transform: none !important;
+  top: auto !important;
+  left: auto !important;
+}
+
+/* Remove duplicate HTML text */
+.launch-box > h1,
+.launch-box > h2,
+.launch-box > p {
+  display: none !important;
+}
+
+/* Live numbers inside the GIF boxes */
+#launch-screen .launch-timer {
+  position: absolute !important;
+  top: 75.5% !important;
+  left: 18% !important;
+  width: 64% !important;
+  height: 15.5% !important;
+  margin: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5% !important;
+}
+
+#launch-screen .launch-timer div {
+  background: #031323 !important;
+  border: none !important;
+  border-radius: 15% !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+#launch-screen .launch-timer strong {
+  font-size: clamp(14px, 4vw, 60px) !important;
+  color: #c5f5ff !important;
+}
+
+#launch-screen .launch-timer span {
+  font-size: clamp(7px, 1.4vw, 22px) !important;
+  color: white !important;
+}
 </style>
 
 <div id="launch-screen">
