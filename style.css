@@ -724,3 +724,19 @@ body:has(.register-page) .register-page {
   color: #AFC3DB;
   font-size: 13px;
 }
+
+/* SKYRATECH SYSTEMS - Animated Background */
+
+html, body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    background-image: url("SkyraTech-HD.gif") !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    background-color: #020b20;
+}
