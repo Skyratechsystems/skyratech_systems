@@ -92,31 +92,6 @@
       text-shadow: 0 0 15px #24bce755;
     }
 
-    /* ORIGINAL PREVIEW LAUNCH BUTTON */
-
-    #launch-screen .preview-launch {
-      position: absolute;
-      left: 42.8%;
-      top: 81.7%;
-      width: 14.4%;
-      height: 6.8%;
-      border: none;
-      border-radius: 30px;
-      background: transparent;
-      cursor: pointer;
-      z-index: 10;
-      display: none !important;
-    }
-
-    #launch-screen .preview-launch:hover {
-      background: rgba(40, 190, 255, 0.12);
-      box-shadow: 0 0 20px #25caff55;
-    }
-
-    #launch-screen .preview-launch:focus-visible {
-      outline: 2px solid #45d5f5;
-    }
-
     /* FINAL LOGO REVEAL */
 
     #launch-screen .launch-reveal {
@@ -191,8 +166,7 @@
 
     @media (max-width: 768px) {
       #launch-screen .launch-container {
-        width: 100vw;
-        max-height: 100vh;
+        width: min(100vw, 177.7778vh);
       }
 
       #launch-screen .launch-number {
@@ -316,7 +290,7 @@
         aria-hidden="true">
 
         <source
-          src="SkyraTech-PCB-Eight.mp4"
+          src="SkyraTech-NoPreview.mp4"
           type="video/mp4">
 
       </video>
@@ -447,6 +421,7 @@
 
       video.addEventListener("loadedmetadata", function () {
 
+        if (launched) return;
         video.currentTime = 0.5;
 
         video.play().catch(function () {});
@@ -458,6 +433,7 @@
 
       video.addEventListener("timeupdate", function () {
 
+        if (launched && video.currentTime >= 5.25) screen.querySelector(".launch-timer").style.display = "none";
         if (!launched && video.currentTime >= 2.8) {
           video.currentTime = 0.5;
         }
@@ -498,11 +474,14 @@
         minutes.textContent = "00";
         seconds.textContent = "00";
 
-        video.pause();
+        const overlay = screen.querySelector(".launch-timer");
+        let closed = false;
+        let timeout;
 
-        screen.classList.add("is-launching");
-
-        setTimeout(function () {
+        function openHome() {
+          if (closed) return;
+          closed = true;
+          clearTimeout(timeout);
 
           screen.remove();
 
@@ -512,7 +491,28 @@
             element.inert = false;
           });
 
-        }, 3000);
+        }
+
+        function fallback() {
+          if (closed) return;
+          screen.classList.add("is-launching");
+          clearTimeout(timeout);
+          timeout = setTimeout(openHome, 3000);
+        }
+
+        if (video.readyState < 1 || video.error) {
+          fallback();
+          return;
+        }
+
+        video.addEventListener("ended", openHome, {once:true});
+        video.addEventListener("error", fallback, {once:true});
+        timeout = setTimeout(openHome, 6500);
+        video.addEventListener("seeked", function () {
+          if (video.currentTime >= 5.2) overlay.style.display = "none";
+        }, {once:true});
+        video.currentTime = 5.25;
+        video.play().catch(fallback);
 
       }
 
@@ -553,12 +553,6 @@
 
       }
 
-
-      {
-
-        finishLaunch();
-
-      });
 
 
       /* START COUNTDOWN */
