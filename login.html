@@ -53,5 +53,49 @@
     </div>
   </div>
 
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+  import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDNhaxIHl_RyPp7BJ1FYS6-Oiaix3pWITY",
+    authDomain: "skyratech-system.firebaseapp.com",
+    projectId: "skyratech-system",
+    storageBucket: "skyratech-system.firebasestorage.app",
+    messagingSenderId: "470611055461",
+    appId: "1:470611055461:web:2aabee983b6a99e6aa878c",
+    measurementId: "G-G84JK1Q39H"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+    const button = e.currentTarget.querySelector("button");
+
+    button.disabled = true;
+    button.textContent = "Logging in...";
+
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+
+      alert("Login Successful!");
+      window.location.href = "index.html";
+
+    } catch (error) {
+      console.error(error.code);
+      alert("Login failed. Please check your email and password.");
+    } finally {
+      button.disabled = false;
+      button.textContent = "Login";
+    }
+  });
+</script>
+
 </body>
 </html>
