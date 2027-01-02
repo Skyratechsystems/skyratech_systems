@@ -59,6 +59,7 @@
     </div>
   </div>
   
+
 <script type="module">
   import { getApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
@@ -68,9 +69,18 @@
     updateProfile
   } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
+  import {
+    getFirestore,
+    doc,
+    setDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
   import "./firebase-configuration.js";
 
-  const auth = getAuth(getApp());
+  const app = getApp();
+  const auth = getAuth(app);
+  const db = getFirestore(app);
 
   const form = document.getElementById("registerForm");
   const message = document.getElementById("registerMessage");
@@ -84,6 +94,11 @@
     const password = document.getElementById("password").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
 
+    if (!name) {
+      message.textContent = "Please enter your full name!";
+      return;
+    }
+
     if (password !== confirmPassword) {
       message.textContent = "Passwords do not match!";
       return;
@@ -92,25 +107,40 @@
     button.disabled = true;
     message.textContent = "Creating account...";
 
+    let accountCreated = false;
+
     try {
       const result = await createUserWithEmailAndPassword(
         auth, email, password
       );
 
-      await updateProfile(result.user, {
+      accountCreated = true;
+      const user = result.user;
+
+      await updateProfile(user, {
         displayName: name
+      });
+
+      await setDoc(doc(db, "users", user.uid), {
+        fullName: name,
+        email: user.email,
+        uid: user.uid,
+        registrationDate: serverTimestamp()
       });
 
       message.textContent = "Registration successful!";
       form.reset();
 
     } catch (error) {
-      message.textContent = error.message;
+      message.textContent = accountCreated
+        ? "Account created, but profile saving failed. Please contact support."
+        : error.message;
     } finally {
       button.disabled = false;
     }
   });
 </script>
+
 
 
 </body>
